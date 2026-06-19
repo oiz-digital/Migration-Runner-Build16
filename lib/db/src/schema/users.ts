@@ -25,6 +25,18 @@ export const usersTable = pgTable("users", {
   phoneVerified: boolean("phone_verified").notNull().default(false),
   lastLoginAt: timestamp("last_login_at", { withTimezone: true }),
   withdrawLockUntil: timestamp("withdraw_lock_until", { withTimezone: true }),
+  // ── Mobile app fields ─────────────────────────────────────────────
+  // 6-digit transaction PIN (bcrypt hash). Required for withdrawals on mobile.
+  pinHash: text("pin_hash"),
+  pinAttempts: integer("pin_attempts").notNull().default(0),
+  pinLockedUntil: timestamp("pin_locked_until", { withTimezone: true }),
+  // Firebase Cloud Messaging token for push notifications
+  fcmToken: text("fcm_token"),
+  // Biometric auth enabled on mobile device
+  biometricEnabled: boolean("biometric_enabled").notNull().default(false),
+  // Last reported mobile app version (e.g. "2.1.0")
+  appVersion: text("app_version"),
+  // ─────────────────────────────────────────────────────────────────
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow().$onUpdate(() => new Date()),
 });
