@@ -1,0 +1,1 @@
+- [Zebvix Platform Setup](zebvix-setup.md) — Redis is now the only external service (Go removed); seeding order, PM2 is API-only, KYC upload dir, TS config quirks.
